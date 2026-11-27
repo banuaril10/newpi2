@@ -112,9 +112,6 @@ foreach ($cb as $b1) {
   }
 }
 
-
-
-
 // Promo combo (A + B bayar harga termahal)
 $cek_combo = "SELECT h.promo_name, h.min_items, h.max_items
               FROM pos_mcombo_promo_detail d

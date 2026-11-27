@@ -1725,5 +1725,61 @@ foreach ($table_list_items as $r) {
 	$connec->exec($r);
 }
 
+
+
+$create_pos_promo_print_log = [
+	'CREATE TABLE IF NOT EXISTS pos_promo_print_log (
+	    pos_promo_print_log_key BIGSERIAL PRIMARY KEY,
+	    idstore VARCHAR(32) NOT NULL,
+	    print_date DATE NOT NULL DEFAULT CURRENT_DATE,
+	    cashierid VARCHAR(50),
+	    sku_list TEXT,
+	    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	    CONSTRAINT uq_promo_print_store_date
+	        UNIQUE (idstore, print_date)
+	);'
+];
+
+foreach ($create_pos_promo_print_log as $r) {
+	$connec->exec($r);
+}
+
+$create_pos_reguler_print_log = [
+	'CREATE TABLE IF NOT EXISTS pos_reguler_print_log (
+	    pos_reguler_print_log_key BIGSERIAL PRIMARY KEY,
+	    idstore VARCHAR(32) NOT NULL,
+	    print_date DATE NOT NULL DEFAULT CURRENT_DATE,
+	    cashierid VARCHAR(50),
+	    sku_list TEXT,
+	    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+	    CONSTRAINT uq_reguler_print_store_date
+	        UNIQUE (idstore, print_date)
+	);'
+];
+
+foreach ($create_pos_reguler_print_log as $r) {
+	$connec->exec($r);
+}
+
+
+$create_in_perubahan_harga = [
+	'CREATE TABLE IF NOT EXISTS in_perubahan_harga (
+		id varchar(36) NOT NULL,
+		ns_id int4 NULL,
+		sku varchar(36) NULL,
+		price int8 NULL,
+		tanggal date NULL,
+		price_level varchar(40) NULL,
+		jam varchar NULL,
+		CONSTRAINT in_perubahan_harga_pkey PRIMARY KEY (id)
+	);'
+];
+
+foreach ($create_in_perubahan_harga as $r) {
+	$connec->exec($r);
+}
+
 ?>
 
