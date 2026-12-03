@@ -1781,5 +1781,78 @@ foreach ($create_in_perubahan_harga as $r) {
 	$connec->exec($r);
 }
 
+// CREATE TABLE IF NOT EXISTS public.log_print_promo_berakhir (
+//     id          BIGSERIAL PRIMARY KEY,
+//     idstore     VARCHAR(50)  NOT NULL,
+//     cashierid   VARCHAR(50),
+//     sku_list    TEXT,
+//     print_date  DATE         NOT NULL DEFAULT CURRENT_DATE,
+//     insertdate  TIMESTAMP    NOT NULL DEFAULT NOW()
+// );
+
+// -- Index untuk percepatan cek harian
+// CREATE INDEX IF NOT EXISTS idx_log_print_promo_berakhir_store_date
+//     ON public.log_print_promo_berakhir (idstore, print_date);
+
+$create_log_print_promo_berakhir = [
+	'CREATE TABLE IF NOT EXISTS public.log_print_promo_berakhir (
+	    id          BIGSERIAL PRIMARY KEY,
+	    idstore     VARCHAR(50)  NOT NULL,
+	    cashierid   VARCHAR(50),
+	    sku_list    TEXT,
+	    print_date  DATE         NOT NULL DEFAULT CURRENT_DATE,
+	    insertdate  TIMESTAMP    NOT NULL DEFAULT NOW()
+	);',
+	'CREATE INDEX IF NOT EXISTS idx_log_print_promo_berakhir_store_date
+	    ON public.log_print_promo_berakhir (idstore, print_date);'
+];
+
+foreach ($create_log_print_promo_berakhir as $r) {
+	$connec->exec($r);
+}
+
+
+// CREATE TABLE `pos_mchecklist_lpk` (
+//   `id` INT(11) NOT NULL AUTO_INCREMENT,
+//   `kode` VARCHAR(50) NOT NULL,
+//   `kegiatan` TEXT NOT NULL,
+//   `urutan` INT(3) NOT NULL DEFAULT 0,
+//   `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+//   `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+//   PRIMARY KEY (`id`),
+//   UNIQUE KEY `uk_kode` (`kode`)
+// ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+$create_pos_mchecklist_lpk = [
+	'CREATE TABLE IF NOT EXISTS pos_mchecklist_lpk (
+		id SERIAL PRIMARY KEY,
+		kode VARCHAR(50) NOT NULL UNIQUE,
+		kegiatan TEXT NOT NULL,
+		urutan INT NOT NULL DEFAULT 0,
+		is_active BOOLEAN NOT NULL DEFAULT TRUE,
+		created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);'
+];
+
+foreach ($create_pos_mchecklist_lpk as $r) {
+	$connec->exec($r);
+}
+
+
+$create_pos_tchecklist_lpk_log = [
+	'CREATE TABLE IF NOT EXISTS pos_tchecklist_lpk_log (
+		id SERIAL PRIMARY KEY,
+		cashierid VARCHAR(100) NOT NULL,
+		salesdate VARCHAR(50) NOT NULL,
+		kode VARCHAR(50) NOT NULL,
+		kegiatan TEXT NOT NULL,
+		created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);'
+];
+
+foreach ($create_pos_tchecklist_lpk_log as $r) {
+	$connec->exec($r);
+}
+
 ?>
 
