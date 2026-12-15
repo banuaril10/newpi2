@@ -152,7 +152,7 @@ try {
         /* INSERT RIWAYAT PERUBAHAN HARGA */
         //if ($old_price != $new_price) {
 
-            $tanggalPerubahan = date('Y-m-d');
+            $tanggalPerubahan = $item['tanggal'] ?? NULL;
             $jamPerubahan = date('H:i:s');
 
             $stmtInsertPerubahan->execute([
