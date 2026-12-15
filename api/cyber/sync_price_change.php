@@ -150,7 +150,7 @@ try {
 
 
         /* INSERT RIWAYAT PERUBAHAN HARGA */
-        if ($old_price != $new_price) {
+        //if ($old_price != $new_price) {
 
             $tanggalPerubahan = date('Y-m-d');
             $jamPerubahan = date('H:i:s');
@@ -170,7 +170,7 @@ try {
                 ':price_level' => $price_level
 
             ]);
-        }
+       // }
 
 
         /* STEP 4: HAPUS DISKON YANG MELEBIHI HARGA REGULER BERDASARKAN SKU */
