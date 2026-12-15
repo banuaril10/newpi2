@@ -60,6 +60,38 @@ while ($r = $statement_qty_sales->fetch(PDO::FETCH_ASSOC)) {
     $arr_qty_sales[$r['sku']] = $r['qty_sales'];
 }
 
+$price_level = 'Nasional';
+
+$sqlInsertPerubahan = "
+    INSERT INTO public.in_perubahan_harga
+    (
+        id,
+        ns_id,
+        sku,
+        price,
+        tanggal,
+        price_level,
+        jam
+    )
+    SELECT
+        :id,
+        NULL,
+        :sku,
+        :price,
+        :tanggal,
+        :price_level,
+        :jam
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM public.in_perubahan_harga
+        WHERE sku = :check_sku
+          AND tanggal = :check_tanggal
+          AND jam = :check_jam
+          AND price = :check_price
+    )
+";
+
+$stmtInsertPerubahan = $connec->prepare($sqlInsertPerubahan);
 
 
 try {
@@ -115,6 +147,72 @@ try {
         if ($stmt->rowCount() > 0) {
             $items_updated++;
         }
+
+
+        /* INSERT RIWAYAT PERUBAHAN HARGA */
+        if ($old_price != $new_price) {
+
+            $tanggalPerubahan = date('Y-m-d');
+            $jamPerubahan = date('H:i:s');
+
+            $stmtInsertPerubahan->execute([
+                ':id' => bin2hex(random_bytes(16)),
+                ':sku' => $sku,
+                ':price' => $new_price,
+                ':tanggal' => $tanggalPerubahan,
+                ':jam' => $jamPerubahan,
+
+                ':check_sku' => $sku,
+                ':check_tanggal' => $tanggalPerubahan,
+                ':check_jam' => $jamPerubahan,
+                ':check_price' => $new_price,
+                //price_level anjing
+                ':price_level' => $price_level
+
+            ]);
+        }
+
+
+        /* STEP 4: HAPUS DISKON YANG MELEBIHI HARGA REGULER BERDASARKAN SKU */
+
+        // Hapus diskon reguler
+        $sqlDeleteDiskon = "
+            DELETE FROM pos_mproductdiscount
+            WHERE sku = :sku
+            AND discount > (
+                SELECT price
+                FROM pos_mproduct
+                WHERE sku = :sku
+            )
+        ";
+
+        $stmtDiskon = $connec->prepare($sqlDeleteDiskon);
+        $stmtDiskon->execute([
+            ':sku' => $sku
+        ]);
+
+        $deleted_diskon = $stmtDiskon->rowCount();
+
+
+        // Hapus diskon bundling
+        $sqlDeleteBundling = "
+            DELETE FROM pos_mproductdiscount_bundling
+            WHERE sku = :sku
+            AND discount > (
+                SELECT price
+                FROM pos_mproduct
+                WHERE sku = :sku
+            )
+        ";
+
+        $stmtBundling = $connec->prepare($sqlDeleteBundling);
+        $stmtBundling->execute([
+            ':sku' => $sku
+        ]);
+
+        $deleted_bundling = $stmtBundling->rowCount();
+
+        
     }
 
     echo json_encode([

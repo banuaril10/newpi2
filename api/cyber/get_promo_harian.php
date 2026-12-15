@@ -58,12 +58,12 @@ try {
         INNER JOIN pos_mproduct p
             ON p.sku = h.sku
 
-        WHERE h.tanggal = CURRENT_DATE
+        WHERE h.tanggal = CURRENT_DATE - INTERVAL '1 day'
           AND h.price_level = 'Nasional'
 
         UNION ALL
 
-        -- BARU: promo yang berakhir HARI INI
+        -- BARU: promo yang berakhir HARI INI atau KEMARIN
         -- Harga setelah promo berakhir = harga normal (p.price)
         SELECT
             'PROMO_BERAKHIR' AS jenis_data,
@@ -90,12 +90,10 @@ try {
             ON p.sku = d.sku
 
         WHERE d.isactived = '1'
-          AND CURRENT_DATE = d.todate
+          AND d.todate IN (CURRENT_DATE, CURRENT_DATE - INTERVAL '1 day')
           -- hindari duplikasi: kalau promo mulai & berakhir di hari yang sama,
           -- sudah masuk blok PROMO di atas
           AND NOT (CURRENT_DATE = d.fromdate)
-
-        ORDER BY insertdate DESC, sku
     ";
 
     $stmt = $connec->prepare($sql);
