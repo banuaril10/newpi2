@@ -89,6 +89,13 @@ try {
         )
     ";
 
+
+    //jika data existing where tanggal, delete dlu
+    $delete_existing = "DELETE FROM public.in_perubahan_harga WHERE tanggal = :tanggal";
+    $stmt_delete = $connec->prepare($delete_existing);
+    $stmt_delete->execute([':tanggal' => $tanggal]);
+    
+
     $stmt = $connec->prepare($sql);
 
     $connec->beginTransaction();
