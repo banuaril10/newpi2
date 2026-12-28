@@ -107,7 +107,7 @@ foreach ($cb as $b1) {
   foreach ($li as $itm) {
     if ($itm['discount'] > 0) {
       $harga_setelah = $price - $itm['discount'];
-      $discount_name .= '- Harga setelah bundling: <font style="color:red">' . rupiah($harga_setelah) . '</font><br>';
+      //$discount_name .= '- Harga setelah bundling: <font style="color:red">' . rupiah($harga_setelah) . '</font><br>';
     }
   }
 }

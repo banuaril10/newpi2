@@ -120,8 +120,6 @@
 						
 						
 						?>
-						
-						
 							<tr>
 								<th scope="row"><?php echo $no; ?></th>
 								<td><?php echo $row['name']; ?><br>

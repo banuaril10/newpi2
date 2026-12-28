@@ -60,6 +60,53 @@ ob_start();
     </div>
 </div>
 
+
+<!-- TINDAK LANJUT SKU MINUS -->
+<div style="
+    background:#fff8e6;
+    border-left:5px solid #f0ad4e;
+    padding:14px 24px;
+    flex-shrink:0;
+">
+    <div style="
+        font-size:15px;
+        font-weight:700;
+        color:#8a5a00;
+        margin-bottom:8px;
+    ">
+        Tindak Lanjut SKU Minus
+    </div>
+
+    <div style="
+        font-size:12px;
+        color:#444;
+        line-height:1.7;
+    ">
+        Tim toko wajib melakukan:
+
+        <ul style="margin:6px 0 0 18px; padding:0;">
+            <li style="margin-bottom:5px;">
+                <b>Penyelesaian Outstanding Administrasi:</b>
+                Memastikan seluruh dokumen transaksi yang tertunda telah diselesaikan,
+                khususnya penerimaan barang dari DC (PB) dan mutasi antar toko (MMT).
+            </li>
+
+            <li style="margin-bottom:5px;">
+                <b>Cek Fisik Barang:</b>
+                Melakukan pemeriksaan fisik barang secara menyeluruh di area display
+                maupun gudang toko.
+            </li>
+
+            <li>
+                <b>Adjustment Stok:</b>
+                Apabila hasil pengecekan menunjukkan adanya ketidaksesuaian antara
+                stok fisik dan sistem, segera lakukan adjustment melalui menu
+                PI DCNI di AppStore sesuai kondisi aktual.
+            </li>
+        </ul>
+    </div>
+</div>
+
 <!-- SCROLL AREA: 3 properti ini WAJIB ada barengan -->
 <div style="
     flex: 1 1 auto;
